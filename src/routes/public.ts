@@ -151,7 +151,13 @@ cities.get("/", wrap(async (req, res) => {
 
 cities.get("/uri", wrap(async (req, res) => {
   const path = String(req.query.path || "").replace(/^\/+|\/+$/g, "").toLowerCase();
-  const { rows } = path ? await pool.query(`${CITY_SELECT} WHERE t.taxonomy = ANY($1) AND lower(t.custom_uri) = $2 LIMIT 1`, [CITY_TAX, path]) : { rows: [] };
+  // Imported terms can share a URI (for example, a city and an area named Kolkata).
+  // Resolve the city archive first so its property count cannot vary by query plan.
+  const { rows } = path ? await pool.query(
+    `SELECT * FROM (${CITY_SELECT} WHERE t.taxonomy = ANY($1) AND lower(t.custom_uri) = $2) x
+     ORDER BY (x.taxonomy = 'listing-city') DESC, x.count DESC, x.id LIMIT 1`,
+    [CITY_TAX, path],
+  ) : { rows: [] };
   rows[0] ? res.json(toCity(rows[0])) : res.status(404).json({ error: "Not found" });
 }));
 

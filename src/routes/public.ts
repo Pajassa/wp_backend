@@ -77,10 +77,7 @@ properties.get("/", wrap(async (req, res) => {
   const add = (sql: string, v: unknown) => { params.push(v); where.push(sql.replace(/\?/g, `$${params.length}`)); };
   if (q.search) add("(l.title ILIKE ? OR l.details->>'address' ILIKE ?)", `%${q.search}%`);
   if (q.city_id) {
-    const sub = q.include_children === "true"
-      ? "lt.term_id = ? OR lt.term_id IN (SELECT id FROM terms WHERE parent_id = ?)"
-      : "lt.term_id = ?";
-    add(`EXISTS (SELECT 1 FROM listing_terms lt WHERE lt.listing_id = l.id AND (${sub}))`, Number(q.city_id) || 0);
+    add("EXISTS (SELECT 1 FROM listing_terms lt WHERE lt.listing_id = l.id AND lt.term_id = ?)", Number(q.city_id) || 0);
   }
   if (q.category) add(`EXISTS (SELECT 1 FROM listing_terms lt JOIN terms t ON t.id = lt.term_id
     WHERE lt.listing_id = l.id AND t.taxonomy IN ('listing-category','listing-type') AND (t.slug = ? OR t.name ILIKE ?))`, q.category);
@@ -121,13 +118,13 @@ properties.get("/:id", wrap(async (req, res) => {
 const CITY_SELECT = `
   SELECT t.*, m.url AS image_url, pt.name AS parent_name,
     (SELECT count(DISTINCT lt.listing_id)::int FROM listing_terms lt JOIN listings l ON l.id = lt.listing_id
-      WHERE l.status = 'publish' AND (lt.term_id = t.id OR lt.term_id IN (SELECT id FROM terms c WHERE c.parent_id = t.id))) AS count
+      WHERE l.status = 'publish' AND lt.term_id = t.id) AS count
   FROM terms t LEFT JOIN media m ON m.id = t.image_id LEFT JOIN terms pt ON pt.id = t.parent_id`;
 
 function toCity(r: any) {
   const { keyphrase, tagline, ...seo } = r.seo || {};
   return {
-    id: r.id, name: r.name, slug: r.slug, parent_id: r.parent_id, description: r.description, page_id: null,
+    id: r.id, name: r.name, slug: r.slug, taxonomy: r.taxonomy, parent_id: r.parent_id, description: r.description, page_id: null,
     featured_image: r.image_url ?? null, category_tagline: tagline || null, custom_uri: r.custom_uri || r.slug,
     count: r.count, is_active: true, wp_term_id: r.wp_id, seo: Object.keys(seo).length ? seo : null, parent_name: r.parent_name,
   };
@@ -143,8 +140,8 @@ cities.get("/", wrap(async (req, res) => {
   if (q.search) { params.push(`%${q.search}%`); where += ` AND t.name ILIKE $2`; }
   // Busiest cities first so small limits return the useful ones
   const [items, total] = await Promise.all([
-    pool.query(`SELECT * FROM (${CITY_SELECT} WHERE ${where}) x ORDER BY (x.taxonomy = 'listing-city') DESC, x.count DESC, x.name LIMIT ${p.limit} OFFSET ${p.offset}`, params),
-    pool.query(`SELECT count(*)::int AS n FROM terms t WHERE ${where}`, params),
+    pool.query(`SELECT * FROM (${CITY_SELECT} WHERE ${where}) x WHERE x.count > 0 ORDER BY (x.taxonomy = 'listing-city') DESC, x.count DESC, x.name LIMIT ${p.limit} OFFSET ${p.offset}`, params),
+    pool.query(`SELECT count(*)::int AS n FROM (${CITY_SELECT} WHERE ${where}) x WHERE x.count > 0`, params),
   ]);
   res.json(paged(items.rows.map(toCity), total.rows[0].n, p));
 }));
@@ -154,7 +151,7 @@ cities.get("/uri", wrap(async (req, res) => {
   // Imported terms can share a URI (for example, a city and an area named Kolkata).
   // Resolve the city archive first so its property count cannot vary by query plan.
   const { rows } = path ? await pool.query(
-    `SELECT * FROM (${CITY_SELECT} WHERE t.taxonomy = ANY($1) AND lower(t.custom_uri) = $2) x
+    `SELECT * FROM (${CITY_SELECT} WHERE t.taxonomy = ANY($1) AND lower(t.custom_uri) = $2) x WHERE x.count > 0
      ORDER BY (x.taxonomy = 'listing-city') DESC, x.count DESC, x.id LIMIT 1`,
     [CITY_TAX, path],
   ) : { rows: [] };

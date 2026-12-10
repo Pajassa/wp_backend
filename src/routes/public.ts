@@ -34,7 +34,10 @@ function toProperty(r: any) {
   const d = r.details || {};
   const terms: TermRef[] = r.terms || [];
   const first = (tax: string) => terms.find((t) => t.taxonomy === tax);
-  const area = first("listing-area"), city = first("listing-city");
+  const areas = terms.filter((t) => t.taxonomy === "listing-area").sort((a, b) => a.name.localeCompare(b.name));
+  const cities = terms.filter((t) => t.taxonomy === "listing-city");
+  const area = areas.find((t) => t.id === Number(d.primary_area_id)) || areas[0];
+  const city = cities[0];
   const gallery: { url: string; alt: string }[] = r.gallery || [];
   const imageAlts: Record<string, string> = {};
   if (r.featured_url && r.featured_alt) imageAlts[r.featured_url] = r.featured_alt;
@@ -44,6 +47,7 @@ function toProperty(r: any) {
     id: r.id, title: r.title, slug: r.slug, description: r.content, excerpt: r.excerpt, status: r.status,
     category: first("listing-category")?.name ?? null, rent_type: first("listing-type")?.name ?? null,
     city_id: (area || city)?.id ?? null, neighborhood: area?.name ?? null, city_name: city?.name ?? null,
+    area_ids: areas.map((t) => t.id), city_ids: cities.map((t) => t.id),
     address: d.address ?? null, state: d.state ?? null, zip_code: d.zip ?? null, country: d.country ?? null,
     price: num(r.price) ?? 0, price_before_label: null, price_after_label: r.price_label ? `/${r.price_label}` : null,
     price_per_week: num(d.weekly_price), price_per_month: num(d.monthly_price),

@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { PoolClient } from "pg";
 import { pool } from "../db";
+import { revalidateWebsite } from "../revalidate";
 import { slugify, wrap } from "../utils";
 
 const r = Router();
@@ -107,18 +108,21 @@ async function save(id: number | null, body: any) {
 
 r.post("/", wrap(async (req, res) => {
   const id = await save(null, req.body);
+  await revalidateWebsite();
   res.status(201).json({ id });
 }));
 
 r.put("/:id", wrap(async (req, res) => {
   const id = await save(Number(req.params.id), req.body);
   if (!id) return res.status(404).json({ error: "Not found" });
+  await revalidateWebsite();
   res.json({ id });
 }));
 
 r.delete("/:id", wrap(async (req, res) => {
   const { rowCount } = await pool.query(`DELETE FROM listings WHERE id = $1`, [req.params.id]);
   if (!rowCount) return res.status(404).json({ error: "Not found" });
+  await revalidateWebsite();
   res.status(204).end();
 }));
 
@@ -132,6 +136,7 @@ r.post("/bulk", wrap(async (req, res) => {
   else if (a === "feature" || a === "unfeature") q = `UPDATE listings SET featured = ${a === "feature"}, updated_at = now() WHERE id = ANY($1::int[])`;
   else return res.status(400).json({ error: "Unknown action" });
   const { rowCount } = await pool.query(q, [ids]);
+  if (rowCount) await revalidateWebsite();
   res.json({ affected: rowCount });
 }));
 
@@ -140,6 +145,7 @@ r.post("/:id/clone", wrap(async (req, res) => {
   if (!rows[0]) return res.status(404).json({ error: "Not found" });
   const t = await pool.query(`SELECT term_id FROM listing_terms WHERE listing_id = $1`, [req.params.id]);
   const id = await save(null, { ...rows[0], title: `${rows[0].title} (Copy)`, slug: "", status: "draft", term_ids: t.rows.map((x) => x.term_id) });
+  await revalidateWebsite();
   res.status(201).json({ id });
 }));
 

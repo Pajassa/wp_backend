@@ -167,17 +167,19 @@ cities.get("/uri", wrap(async (req, res) => {
 const BLOG_SELECT = `SELECT p.*, m.url AS image_url FROM posts p LEFT JOIN media m ON m.id = p.featured_media_id`;
 const blogSlug = (r: any) => {
   const uri: string = r.seo?.custom_uri || "";
+  if (uri.includes("__trashed")) return r.slug;
   return uri.startsWith("blog/") && !uri.slice(5).includes("/") ? uri.slice(5) : r.slug;
 };
 
 function toBlog(r: any, full = true) {
   const s = r.seo || {};
+  const cleanUrl = (u: unknown) => (typeof u === "string" && !u.includes("__trashed") ? u : undefined);
   return {
     id: r.id, title: r.title, slug: blogSlug(r), excerpt: r.excerpt || null, content: full ? r.content : undefined,
     featured_image: r.image_url ?? null, category: (s.categories || "").split(",")[0].trim() || null, author: "PAJASA",
     reading_time: s.reading_time ? `${s.reading_time} min read` : null,
     tags: s.tags ? String(s.tags).split(",").map((t: string) => t.trim()).filter(Boolean) : [],
-    is_featured: false, seo: { title: s.title, description: s.description, source_url: s.source_url, canonical: s.canonical },
+    is_featured: false, seo: { title: s.title, description: s.description, source_url: cleanUrl(s.source_url), canonical: cleanUrl(s.canonical) },
     created_at: r.created_at, updated_at: r.updated_at,
   };
 }
@@ -200,7 +202,9 @@ blogs.get("/", wrap(async (req, res) => {
 
 blogs.get("/slug/:slug", wrap(async (req, res) => {
   const { rows } = await pool.query(
-    `${BLOG_SELECT} WHERE p.status = 'publish' AND (p.seo->>'custom_uri' = $1 OR p.slug = $2) ORDER BY (p.seo->>'custom_uri' = $1) DESC LIMIT 1`,
+    `${BLOG_SELECT} WHERE p.status = 'publish'
+      AND ((p.seo->>'custom_uri' = $1 AND p.seo->>'custom_uri' NOT LIKE '%__trashed%') OR p.slug = $2)
+      ORDER BY (p.seo->>'custom_uri' = $1) DESC LIMIT 1`,
     [`blog/${req.params.slug}`, req.params.slug]);
   rows[0] ? res.json(toBlog(rows[0])) : res.status(404).json({ error: "Not found" });
 }));

@@ -48,10 +48,19 @@ r.post("/", wrap(async (req, res) => {
 r.put("/:id", wrap(async (req, res) => {
   const b = body(req);
   if (!b.title) return res.status(400).json({ error: "Title is required" });
+  const prev = await pool.query(`SELECT slug FROM posts WHERE id=$1`, [req.params.id]);
+  if (!prev.rows[0]) return res.status(404).json({ error: "Not found" });
+  const seo = { ...b.seo };
+  const slugChanged = b.slug && prev.rows[0].slug !== b.slug;
+  if (slugChanged || (typeof seo.custom_uri === "string" && seo.custom_uri.includes("__trashed"))) {
+    if (typeof seo.custom_uri === "string" && seo.custom_uri.startsWith("blog/")) seo.custom_uri = `blog/${b.slug}`;
+  }
+  if (slugChanged || (typeof seo.source_url === "string" && seo.source_url.includes("__trashed"))) delete seo.source_url;
+  if (slugChanged || (typeof seo.canonical === "string" && seo.canonical.includes("__trashed"))) delete seo.canonical;
   const { rows } = await pool.query(
     `UPDATE posts SET title=$1,slug=$2,content=$3,excerpt=$4,status=$5,featured_media_id=$6,seo=$7,updated_at=now()
      WHERE id=$8 RETURNING *`,
-    [b.title, b.slug, b.content, b.excerpt, b.status, b.featured_media_id, b.seo, req.params.id]
+    [b.title, b.slug, b.content, b.excerpt, b.status, b.featured_media_id, seo, req.params.id]
   );
   if (!rows[0]) return res.status(404).json({ error: "Not found" });
   res.json(rows[0]);

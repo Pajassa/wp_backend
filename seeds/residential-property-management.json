@@ -1,0 +1,228 @@
+{
+  "pages": [
+    {
+      "title": "Residential Property Management",
+      "path": "our-services/residential-property-management",
+      "status": "publish",
+      "seo": {
+        "title": "Residential Property Management Services in India | PAJASA",
+        "description": "PAJASA provides residential property management services across India, including tenant management, rent collection, property maintenance.",
+        "keyphrase": "residential property management"
+      },
+      "source_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/our-services/residential-property-management/",
+      "sections": [
+        {
+          "id": "s1",
+          "type": "hero",
+          "heading": "Residential Property Management Company",
+          "subheading": "",
+          "text": "",
+          "button_label": "",
+          "button_url": "",
+          "image_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/wp-content/uploads/2026/06/Residential-Property-Management-Compant.png",
+          "image_alt": "Residential property management company in India - PAJASA"
+        },
+        {
+          "id": "s2",
+          "type": "cards",
+          "heading": "Residential Property Management Services",
+          "columns": 3,
+          "items": [
+            {
+              "title": "Tenant Management",
+              "text": "We find Verified Tenants, Background Checks, Lease agreements and Renewals"
+            },
+            {
+              "title": "Monthly Rent Collection",
+              "text": "Rent Collections and Monthly Statements for Complete Transparency"
+            },
+            {
+              "title": "Property Management",
+              "text": "Regular Property Inspections and Prompt maintenance for a Hassle free Living"
+            },
+            {
+              "title": "Legal & Documentations",
+              "text": "Drafting Agreement, Documentations, Compliance & Legal Support"
+            },
+            {
+              "title": "Transparent Communication",
+              "text": "Deliver Solution Oriented communication to both tenants and property owners."
+            }
+          ],
+          "background": "white"
+        },
+        {
+          "id": "s3",
+          "type": "richtext",
+          "heading": "Top Cities We Serve in India",
+          "html": "<ul><li><a href=\"/our-services/residential-property-management/mumbai/\">Mumbai</a></li><li><a href=\"/our-services/residential-property-management/pune/\">Pune</a></li><li><a href=\"/our-services/residential-property-management/delhi/\">Delhi</a></li><li><a href=\"/our-services/residential-property-management/bangalore/\">Bangalore</a></li><li><a href=\"/our-services/residential-property-management/chennai/\">Chennai</a></li><li><a href=\"/our-services/residential-property-management/hyderabad/\">Hyderabad</a></li></ul>",
+          "background": "cream"
+        },
+        {
+          "id": "s4",
+          "type": "cards",
+          "heading": "Types of Properties We Manage",
+          "columns": 3,
+          "items": [
+            {
+              "title": "Service Apartments",
+              "text": "",
+              "image_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/wp-content/uploads/2026/08/property-management-services-in-hyderabad-Hyderabad.png",
+              "image_alt": "Service Apartments property management in India - PAJASA"
+            },
+            {
+              "title": "Residential Property",
+              "text": "",
+              "image_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/wp-content/uploads/2026/08/property-management-company-in-hyderabad-PAJASA.png",
+              "image_alt": "Residential Property property management in India - PAJASA"
+            },
+            {
+              "title": "Corporate Spaces",
+              "text": "",
+              "image_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/wp-content/uploads/2026/08/property-management-PAJASA.png",
+              "image_alt": "Corporate Spaces property management in India - PAJASA"
+            },
+            {
+              "title": "Luxury Hotels",
+              "text": "",
+              "image_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/wp-content/uploads/2026/08/property-management-near-me-PAJASA.png",
+              "image_alt": "Luxury Hotels property management in India - PAJASA"
+            },
+            {
+              "title": "Private Villa",
+              "text": "",
+              "image_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/wp-content/uploads/2026/08/property-management-company-hyderabad-PAJASA.png",
+              "image_alt": "Private Villa property management in India - PAJASA"
+            },
+            {
+              "title": "Guest House",
+              "text": "",
+              "image_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/wp-content/uploads/2026/08/property-management-company-near-me-PAJASA.png",
+              "image_alt": "Guest House property management in India - PAJASA"
+            }
+          ],
+          "background": "white"
+        },
+        {
+          "id": "s5",
+          "type": "image",
+          "heading": "",
+          "image_url": "https://pajasaapartments-staging.in8.cdn-alpha.com/wp-content/uploads/2026/06/PAJASA-Property-Management-Services.png",
+          "image_alt": "PAJASA property management services in India",
+          "background": "cream"
+        },
+        {
+          "id": "s6",
+          "type": "richtext",
+          "heading": "What is Property Management?",
+          "html": "<p><strong><a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7492810550708633600\">Property management</a></strong> is the professional process of overseeing, maintaining, and managing a residential or commercial property on behalf of its owner. It includes day-to-day activities such as property inspections, maintenance, tenant coordination, housekeeping, rent and utility coordination, vendor management, and general property operations. A property management company acts as a bridge between the property owner, tenants, maintenance teams, and service providers. This allows owners to manage their properties efficiently without having to handle every operational task themselves.</p><p>Professional property management helps property owners save time, maintain their property’s condition, and simplify everyday responsibilities. Here are 7 <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7472509525905010688\">Benefits of hiring a Property Management Company</a>. It is particularly useful for property owners living in another city, NRIs, real estate investors, and owners with multiple properties. By working with a professional property management company, you can know <a href=\"/blog/how-to-turn-an-underperforming-property-into-a-cash-flow-machine/\"><strong>how to</strong> <strong>Turn an Underperforming Property into a Cash-Flow Machine</strong></a> where owners can have a dedicated team coordinate essential property-related activities while they remain informed about their property’s status. We provide residential property management across India.</p>",
+          "background": "white"
+        },
+        {
+          "id": "s7",
+          "type": "richtext",
+          "heading": "Our Residential Property Management Services",
+          "html": "<p>PAJASA provides <strong><a href=\"https://www.instagram.com/reel/Db56j-8TP_6/?utm_source=ig_web_copy_link&amp;igsi=MzRlODBiNWFlZA==\">professional property management services</a></strong> for residential, <a href=\"/\">Service Apartments</a>, commercial, rental, and investment properties across major cities in India. Our property management solutions help property owners simplify day-to-day operations, maintain their properties, coordinate tenants and vendors, and protect the long-term value of their assets.</p><p>From routine property inspections and maintenance to tenant coordination and housekeeping, our team manages essential property-related activities based on your requirements. Whether you own a single apartment or multiple properties, PAJASA offers flexible property management solutions designed to make property ownership easier and more efficient.</p><h3>Our Property Management Services Include</h3><ul><li><strong>Property Inspection &amp; Monitoring</strong> – Regular checks to monitor property condition and identify maintenance requirements.</li><li><strong>Property Maintenance</strong> – Coordination of repairs, preventive maintenance, and routine upkeep.</li><li><strong>Tenant Management</strong> – Tenant communication, service requests, move-in and move-out coordination.</li><li><strong>Housekeeping Services</strong> – Cleaning and regular upkeep to maintain the property.</li><li><strong>Vendor Management</strong> – Coordination with plumbers, electricians, technicians, housekeeping teams, and other service providers.</li><li><strong>Rent &amp; Utility Coordination</strong> – Assistance with property-related rent and utility coordination where required.</li><li><strong>Property Inventory Management</strong> – Monitoring furniture, appliances, fixtures, and other property assets.</li><li><strong>Property Reporting</strong> – Providing owners with updates on inspections, maintenance, and property-related activities.</li></ul><p>Our <a href=\"https://www.instagram.com/reel/Db56j-8TP_6/?utm_source=ig_web_copy_link&amp;igsi=MzRlODBiNWFlZA==\">property management company</a> helps owners manage their properties remotely while providing professional support for everyday property operations.</p>",
+          "background": "cream"
+        },
+        {
+          "id": "s8",
+          "type": "richtext",
+          "heading": "What Does a Property Management Company Do?",
+          "html": "<p>A property management company takes care of the day-to-day responsibilities involved in maintaining and managing a property on behalf of the owner. This is particularly useful for owners who live in another city, manage multiple properties, or simply want professional support with their property’s daily operations. <strong><a href=\"/blog/the-role-of-property-management-in-serviced-apartments/\">The Role of Property Management in Serviced Apartments</a></strong>, commercial properties, personal properties plays an important role for end to end management.</p><p>Depending on the property and the owner’s requirements, property management services may include property inspections, maintenance, tenant coordination, housekeeping, vendor management, rent and utility coordination, and regular property updates.</p>",
+          "background": "white"
+        },
+        {
+          "id": "s9",
+          "type": "richtext",
+          "heading": "Benefits of Professional Residential Property Management",
+          "html": "<p>Professional residential property management services help property owners save time, reduce day-to-day responsibilities, and keep their properties well maintained. From tenant management and rent collection to property inspections, maintenance, and vendor coordination, a professional property manager handles essential tasks efficiently. This helps improve tenant satisfaction, protect the condition of the property, ensure timely issue resolution, and provide owners with greater peace of mind, especially when they live away from their property.</p>",
+          "background": "cream"
+        },
+        {
+          "id": "s10",
+          "type": "richtext",
+          "heading": "How Our Property Management Service Works?",
+          "html": "<p>PAJASA offers professional property management services that cover the essential tasks involved in maintaining and operating a property. From regular inspections and maintenance to tenant coordination and housekeeping, our team helps property owners manage their properties efficiently without the hassle of handling every task themselves.</p><p>Our property management services are suitable for different <strong><a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7487729722819395584\">types of properties</a></strong> like residential properties, rental apartments, commercial spaces, furnished properties, <strong><a href=\"https://www.instagram.com/reel/DbVyzhSN4Va/?utm_source=ig_web_copy_link&amp;igsi=MzRlODBiNWFlZA==\">Service Apartments</a></strong> and investment properties. Services can be customized based on the property’s location, condition, and individual management requirements.</p>",
+          "background": "white"
+        },
+        {
+          "id": "s11",
+          "type": "steps",
+          "heading": "",
+          "items": [
+            {
+              "title": "Property Inspection and Monitoring",
+              "text": "PAJASA property inspection and monitoring services help property owners stay informed about their property’s condition. We conduct regular checks to identify maintenance issues, damages, or areas requiring attention, document important observations, and coordinate necessary follow-up work. This helps maintain the property properly and prevent minor issues from becoming costly problems."
+            },
+            {
+              "title": "Property Maintenance and Repairs",
+              "text": "PAJASA property maintenance and repair services help keep properties safe, functional, and well maintained. We coordinate routine upkeep, repairs, servicing, and preventive maintenance for plumbing, electrical systems, appliances, carpentry, and other property requirements. This helps property owners address issues promptly and maintain the long-term condition of their property."
+            },
+            {
+              "title": "Tenant Management and Coordination",
+              "text": "PAJASA tenant management and coordination services help property owners handle day-to-day tenant requirements smoothly. We assist with tenant communication, service requests, move-in and move-out coordination, and property-related concerns. This provides tenants with timely support while keeping owners informed about important property activities."
+            },
+            {
+              "title": "Housekeeping and Property Upkeep",
+              "text": "PAJASA’s housekeeping and property upkeep services help keep properties clean, organized, and well maintained. We coordinate regular cleaning and routine upkeep based on the property’s requirements. This ensures a comfortable environment for occupants while helping preserve the property’s overall condition and appearance."
+            },
+            {
+              "title": "Vendor Management",
+              "text": "PAJASA’s vendor management services simplify the coordination of plumbers, electricians, technicians, housekeeping teams, and other service providers. We coordinate required work, follow up on service requests, and help ensure property-related tasks are completed efficiently. This saves property owners the hassle of managing multiple vendors themselves."
+            },
+            {
+              "title": "Rent and Utility Coordination",
+              "text": "PAJASA’s rent and utility coordination services help property owners stay organized with recurring property-related payments and requirements. We assist with coordinating rent, electricity, water, internet, and other utilities where applicable. This makes it easier for owners to manage essential property operations, especially when they are not based locally."
+            },
+            {
+              "title": "Property Inventory Management",
+              "text": "PAJASA’s property inventory management services help owners keep track of furniture, appliances, fixtures, and other assets within their property. We monitor the condition and availability of key items and report any missing or damaged assets. This helps maintain accurate records and protects the property’s inventory over time."
+            },
+            {
+              "title": "Remote Property Management",
+              "text": "PAJASA remote property management services help property owners manage their properties even when they live in another city or country. We coordinate inspections, maintenance, tenant requirements, housekeeping, and other day-to-day property needs on the owner’s behalf. This gives owners greater convenience and visibility without requiring them to be physically present."
+            }
+          ],
+          "background": "white"
+        },
+        {
+          "id": "s12",
+          "type": "richtext",
+          "heading": "",
+          "html": "<p>With PAJASA, property owners get a single point of coordination for property management, making it easier to maintain their property, manage everyday requirements, and stay informed even if its <a href=\"/blog/commercial-vs-resedential-property-investment/\"><strong>commercial or</strong> <strong>Residential property</strong></a> when they are not physically present.</p>",
+          "background": "white"
+        },
+        {
+          "id": "s13",
+          "type": "richtext",
+          "heading": "Property Management Services Across India",
+          "html": "<p>PAJASA provides professional residential property management services across major Indian cities, including <a href=\"/our-services/residential-property-management/mumbai/\">Mumbai</a>, <a href=\"/our-services/residential-property-management/pune/\">Pune</a>, <a href=\"/our-services/residential-property-management/delhi/\">Delhi</a>, <a href=\"/our-services/residential-property-management/bangalore/\">Bangalore</a>, <a href=\"/our-services/residential-property-management/chennai/\">Chennai</a>, and <a href=\"/our-services/residential-property-management/hyderabad/\">Hyderabad</a>. We help property owners manage tenants, maintenance, inspections, rent collection, and day-to-day property operations with ease. Our services are designed for homeowners, landlords, investors, and NRIs looking for reliable and hassle-free property management. For city-specific requirements, explore our dedicated residential property management services in your preferred location.</p>",
+          "background": "cream"
+        },
+        {
+          "id": "s14",
+          "type": "richtext",
+          "heading": "Best Property Management Companies in India",
+          "html": "<p>Choosing the <strong>best property management company in India</strong> depends on the type of property you own, the services you need, your location, and whether you require local or remote property management. A good property management company should provide reliable tenant coordination, property maintenance, inspections, rent management, vendor coordination, and regular communication with property owners.</p><p><strong>PAJASA is a property management company in India</strong> offering residential and rental property management services across major cities including Mumbai, Pune, Bangalore, Delhi, Hyderabad, Chennai, Noida, and Gurugram. Its services include tenant management, rent collection, property inspections, maintenance, legal and documentation support, and owner communication.</p>",
+          "background": "white"
+        },
+        {
+          "id": "s15",
+          "type": "richtext",
+          "heading": "PAJASA Property Management Company",
+          "html": "<p><strong>PAJASA <a href=\"https://www.linkedin.com/feed/update/urn:li:activity:7492810550708633600\">property management company in India</a></strong> providing professional property management solutions for residential properties, rental properties, corporate housing, <a href=\"https://pin.it/454ccOnAA\">serviced apartments</a>, and <a href=\"https://www.instagram.com/reel/DbU6tXtzz75/?utm_source=ig_web_copy_link&amp;igsi=MzRlODBiNWFlZA==\">investment properties</a>. Our services help property owners manage day-to-day operations while keeping their properties maintained and their tenants supported.</p><p>PAJASA provides residential property management services for homeowners, landlords, investors and remote property owners across major cities in India. Our services cover tenant management, rent collection, property inspections, maintenance coordination, documentation and ongoing property supervision.</p><h3>Property Management Services Across India</h3><p><a href=\"/our-services/residential-property-management/mumbai/\">Mumbai</a> | <a href=\"/our-services/residential-property-management/pune/\">Pune</a> | <a href=\"/our-services/residential-property-management/delhi/\">Delhi</a> | <a href=\"/our-services/residential-property-management/bangalore/\">Bangalore</a> | <a href=\"/our-services/residential-property-management/hyderabad/\">Hyderabad</a> | <a href=\"/our-services/residential-property-management/chennai/\">Chennai</a></p><p>Whether you own a single apartment, a rental property, <a href=\"/\">Service Apartments</a>, <a href=\"/blog/corporate-housing-in-mumbai/\">Corporate Housings</a> or multiple properties, PAJASA provides a single point of coordination for property management, helping simplify maintenance, tenant requirements, inspections, and everyday property operations.</p>",
+          "background": "cream"
+        },
+        {
+          "id": "s16",
+          "type": "cta",
+          "heading": "Let PAJASA Manage Your Property",
+          "text": "End-to-end property management, Rent Agreement, Maintenance and all.",
+          "button_label": "Connect With PAJASA",
+          "button_url": "/contact/"
+        }
+      ]
+    }
+  ]
+}

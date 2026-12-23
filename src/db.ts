@@ -88,5 +88,41 @@ export async function initDb() {
     ALTER TABLE terms ADD COLUMN IF NOT EXISTS seo JSONB NOT NULL DEFAULT '{}';
     ALTER TABLE listings ADD COLUMN IF NOT EXISTS wp_id INTEGER UNIQUE;
     ALTER TABLE posts ADD COLUMN IF NOT EXISTS wp_id INTEGER UNIQUE;
+    -- Website pages built in the dashboard. path is the full URL path without slashes
+    -- ("our-services/residential-property-management/delhi"; '' is the home page).
+    -- is_system rows are pages whose content is coded in the website: only their SEO is edited here.
+    CREATE TABLE IF NOT EXISTS pages (
+      id SERIAL PRIMARY KEY,
+      title TEXT NOT NULL DEFAULT '',
+      path TEXT NOT NULL UNIQUE,
+      sections JSONB NOT NULL DEFAULT '[]',
+      status TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft','publish')),
+      featured_media_id INTEGER REFERENCES media(id) ON DELETE SET NULL,
+      seo JSONB NOT NULL DEFAULT '{}',
+      is_system BOOLEAN NOT NULL DEFAULT false,
+      seo_defaults JSONB NOT NULL DEFAULT '{}',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
   `);
+  // The website's coded pages, so their meta title/description can be edited from the dashboard.
+  // seo_defaults is the title/description the website uses when nothing is set here (shown as placeholders).
+  for (const [path, title, t, d] of SYSTEM_PAGES) {
+    await pool.query(
+      `INSERT INTO pages (title, path, status, is_system, seo_defaults) VALUES ($1, $2, 'publish', true, $3)
+       ON CONFLICT (path) DO UPDATE SET seo_defaults = EXCLUDED.seo_defaults WHERE pages.is_system`,
+      [title, path, { title: t, description: d }],
+    );
+  }
 }
+
+const SYSTEM_PAGES: [path: string, title: string, seoTitle: string, seoDescription: string][] = [
+  ["", "Home", "Service Apartments for Corporate by PAJASA", "Service Apartment By PAJASA offers a unique stay experience with attentive care and high-level safety measures."],
+  ["about-us", "About Us", "About Us | PAJASA Service Apartments", "PAJASA Stay Solutions offers fully furnished serviced apartments with dedicated caretakers for corporate and long-stay guests across India and abroad."],
+  ["services", "Our Services", "Our Services | PAJASA Apartments", "Explore PAJASA serviced apartments, corporate housing, property management and other accommodation solutions."],
+  ["corporate", "Corporate Housing", "Corporate Housing Program | PAJASA Service Apartments", "Enterprise serviced housing for companies: furnished apartments for project teams, relocations and long stays across India, with GST invoices and one billing point."],
+  ["contact", "Contact Us", "Contact Us | PAJASA Apartments", "Contact PAJASA Apartments for executive stays, group bookings and corporate GST billing. Call +91 77387 77602 or email info@pajasaapartments.com."],
+  ["blog", "Blog", "Business Travel Blog By PAJASA", "PAJASA's Business Travel Blog offers a wealth of information on the latest trends, tips, and insights for corporate travellers"],
+  ["terms-and-conditions", "Terms and Conditions", "Terms and Conditions - PAJASA Service Apartments", "PAJASA Apartments booking, cancellation, refund and privacy terms: short and long stay cancellation rules, payments, and how we collect and use your information."],
+  ["terms-of-use", "Terms of Use", "Terms of Use - PAJASA Service Apartments", "www.pajasaapartments.com owned and operated by PAJASA STAY SOLUTIONS PVT LTD, a company incorporated under the laws of India. Terms of use for the website."],
+];

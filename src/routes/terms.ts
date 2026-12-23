@@ -1,6 +1,11 @@
 import { Router } from "express";
 import { pool, TAXONOMIES, Taxonomy } from "../db";
+import { revalidateWebsite } from "../revalidate";
 import { slugify, wrap } from "../utils";
+
+// City and area pages on the website use these terms: refresh the website's cache when they change
+const refresh = (tax: string) =>
+  tax === "listing-city" || tax === "listing-area" ? revalidateWebsite([], ["cities", "properties", "sitemaps"]) : Promise.resolve();
 
 const r = Router();
 
@@ -47,6 +52,8 @@ function body(req: any, tax: Taxonomy) {
     parent_id: req.body.parent_id ? Number(req.body.parent_id) : null,
     image_id: req.body.image_id ? Number(req.body.image_id) : null,
     custom_uri: String(req.body.custom_uri || "").trim().replace(/^\/+|\/+$/g, ""),
+    // Only replaced when sent, so saving a form without SEO fields keeps the imported SEO values
+    seo: req.body.seo && typeof req.body.seo === "object" && !Array.isArray(req.body.seo) ? req.body.seo : null,
     tax,
   };
 }
@@ -55,9 +62,10 @@ r.post("/:taxonomy", wrap(async (req, res) => {
   const b = body(req, req.params.taxonomy as Taxonomy);
   if (!b.name) return res.status(400).json({ error: "Name is required" });
   const { rows } = await pool.query(
-    `INSERT INTO terms (taxonomy,name,slug,description,parent_id,image_id,custom_uri) VALUES ($1,$2,$3,$4,$5,$6,$7) RETURNING *`,
-    [b.tax, b.name, b.slug, b.description, b.parent_id, b.image_id, b.custom_uri]
+    `INSERT INTO terms (taxonomy,name,slug,description,parent_id,image_id,custom_uri,seo) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
+    [b.tax, b.name, b.slug, b.description, b.parent_id, b.image_id, b.custom_uri, b.seo || {}]
   );
+  await refresh(b.tax);
   res.status(201).json(rows[0]);
 }));
 
@@ -65,6 +73,7 @@ r.post("/:taxonomy/bulk-delete", wrap(async (req, res) => {
   const ids = (Array.isArray(req.body.ids) ? req.body.ids : []).map(Number).filter(Number.isInteger);
   if (!ids.length) return res.status(400).json({ error: "No items selected" });
   const { rowCount } = await pool.query(`DELETE FROM terms WHERE taxonomy=$1 AND id = ANY($2::int[])`, [req.params.taxonomy, ids]);
+  if (rowCount) await refresh(req.params.taxonomy);
   res.json({ deleted: rowCount });
 }));
 
@@ -73,17 +82,19 @@ r.put("/:taxonomy/:id", wrap(async (req, res) => {
   if (!b.name) return res.status(400).json({ error: "Name is required" });
   if (b.parent_id === Number(req.params.id)) return res.status(400).json({ error: "Item cannot be its own parent" });
   const { rows } = await pool.query(
-    `UPDATE terms SET name=$1,slug=$2,description=$3,parent_id=$4,image_id=$5,custom_uri=$6
+    `UPDATE terms SET name=$1,slug=$2,description=$3,parent_id=$4,image_id=$5,custom_uri=$6,seo=COALESCE($9::jsonb, seo)
      WHERE id=$7 AND taxonomy=$8 RETURNING *`,
-    [b.name, b.slug, b.description, b.parent_id, b.image_id, b.custom_uri, req.params.id, b.tax]
+    [b.name, b.slug, b.description, b.parent_id, b.image_id, b.custom_uri, req.params.id, b.tax, b.seo]
   );
   if (!rows[0]) return res.status(404).json({ error: "Not found" });
+  await refresh(b.tax);
   res.json(rows[0]);
 }));
 
 r.delete("/:taxonomy/:id", wrap(async (req, res) => {
   const { rowCount } = await pool.query(`DELETE FROM terms WHERE id=$1 AND taxonomy=$2`, [req.params.id, req.params.taxonomy]);
   if (!rowCount) return res.status(404).json({ error: "Not found" });
+  await refresh(req.params.taxonomy);
   res.status(204).end();
 }));
 

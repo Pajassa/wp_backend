@@ -7,6 +7,8 @@ import terms from "./routes/terms";
 import posts from "./routes/posts";
 import media, { UPLOAD_DIR } from "./routes/media";
 import listings from "./routes/listings";
+import pages from "./routes/pages";
+import seo from "./routes/seo";
 import site from "./routes/public";
 import { authRoutes, requireAuth } from "./auth";
 
@@ -22,6 +24,7 @@ app.get("/api/stats", requireAuth, async (_req, res, next) => {
   try {
     const { rows } = await pool.query(`
       SELECT (SELECT count(*) FROM posts)::int AS posts,
+             (SELECT count(*) FROM pages WHERE NOT is_system)::int AS pages,
              (SELECT count(*) FROM listings)::int AS listings,
              (SELECT count(*) FROM media)::int AS media,
              COALESCE((SELECT json_object_agg(taxonomy, c) FROM
@@ -33,10 +36,13 @@ app.use("/api/taxonomies", requireAuth, terms);
 app.use("/api/posts", requireAuth, posts);
 app.use("/api/media", requireAuth, media);
 app.use("/api/listings", requireAuth, listings);
+app.use("/api/pages", requireAuth, pages);
+app.use("/api/seo", requireAuth, seo);
 // Public read-only API used by the website
 app.use("/api/properties", site.properties);
 app.use("/api/cities", site.cities);
 app.use("/api/blogs", site.blogs);
+app.use("/api/site-pages", site.sitePages);
 
 app.use((err: any, _req: Request, res: Response, _next: NextFunction) => pgError(err, res));
 

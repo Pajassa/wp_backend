@@ -213,4 +213,32 @@ blogs.get("/:id", wrap(async (req, res) => {
   rows[0] ? res.json(toBlog(rows[0])) : res.status(404).json({ error: "Not found" });
 }));
 
-export default { properties, cities, blogs };
+// ---------------- pages ----------------
+
+function toPage(r: any) {
+  const { keyphrase, ...seo } = r.seo || {};
+  return {
+    id: r.id, title: r.title, path: r.path, is_system: r.is_system,
+    sections: r.is_system ? [] : r.sections || [],
+    featured_image: r.image_url ?? null,
+    seo: Object.keys(seo).length ? seo : null,
+    created_at: r.created_at, updated_at: r.updated_at,
+  };
+}
+
+const sitePages = Router();
+const PAGE_SELECT = `SELECT p.*, m.url AS image_url FROM pages p LEFT JOIN media m ON m.id = p.featured_media_id`;
+
+// Every published page without its sections (for sitemaps)
+sitePages.get("/", wrap(async (_req, res) => {
+  const { rows } = await pool.query(`${PAGE_SELECT} WHERE p.status = 'publish' ORDER BY p.path`);
+  res.json({ items: rows.map((r) => ({ ...toPage(r), sections: undefined })) });
+}));
+
+sitePages.get("/uri", wrap(async (req, res) => {
+  const path = String(req.query.path ?? "").replace(/^\/+|\/+$/g, "").toLowerCase();
+  const { rows } = await pool.query(`${PAGE_SELECT} WHERE p.status = 'publish' AND p.path = $1`, [path]);
+  rows[0] ? res.json(toPage(rows[0])) : res.status(404).json({ error: "Not found" });
+}));
+
+export default { properties, cities, blogs, sitePages };

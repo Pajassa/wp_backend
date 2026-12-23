@@ -14,15 +14,12 @@ function buildRevalidateUrls(): string[] {
  * Notify one or more Next.js website instances to purge cached property/city data
  * immediately after a listing mutation. Failures are logged but never fail the API request.
  */
-export async function revalidateWebsite(paths: string[] = []): Promise<void> {
+export async function revalidateWebsite(paths: string[] = [], tags: string[] = ["properties", "cities", "sitemaps"]): Promise<void> {
   const urls = buildRevalidateUrls();
   const secret = env("REVALIDATE_SECRET");
   if (!urls.length || !secret) return;
 
-  const body = JSON.stringify({
-    tags: ["properties", "cities", "sitemaps"],
-    paths,
-  });
+  const body = JSON.stringify({ tags, paths });
 
   await Promise.allSettled(
     urls.map(async (url) => {

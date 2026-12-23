@@ -24,11 +24,11 @@ const PROPERTY_SELECT = `
     (SELECT json_agg(json_build_object('url', m.url, 'alt', m.alt_text) ORDER BY g.ord)
        FROM jsonb_array_elements_text(COALESCE(l.details->'gallery', '[]')) WITH ORDINALITY g(id, ord)
        JOIN media m ON m.id = g.id::int) AS gallery,
-    (SELECT json_agg(json_build_object('id', t.id, 'name', t.name, 'taxonomy', t.taxonomy, 'parent_id', t.parent_id))
+    (SELECT json_agg(json_build_object('id', t.id, 'name', t.name, 'taxonomy', t.taxonomy, 'parent_id', t.parent_id, 'custom_uri', t.custom_uri))
        FROM listing_terms lt JOIN terms t ON t.id = lt.term_id WHERE lt.listing_id = l.id) AS terms
   FROM listings l LEFT JOIN media fm ON fm.id = l.featured_media_id`;
 
-type TermRef = { id: number; name: string; taxonomy: string; parent_id: number | null };
+type TermRef = { id: number; name: string; taxonomy: string; parent_id: number | null; custom_uri?: string };
 
 function toProperty(r: any) {
   const d = r.details || {};
@@ -48,6 +48,8 @@ function toProperty(r: any) {
     category: first("listing-category")?.name ?? null, rent_type: first("listing-type")?.name ?? null,
     city_id: (area || city)?.id ?? null, neighborhood: area?.name ?? null, city_name: city?.name ?? null,
     area_ids: areas.map((t) => t.id), city_ids: cities.map((t) => t.id),
+    // the city page's address ("sg", "us/new-york"): the property's own URI can differ from it
+    city_uri: city?.custom_uri || null,
     address: d.address ?? null, state: d.state ?? null, zip_code: d.zip ?? null, country: d.country ?? null,
     price: num(r.price) ?? 0, price_before_label: null, price_after_label: r.price_label ? `/${r.price_label}` : null,
     price_per_week: num(d.weekly_price), price_per_month: num(d.monthly_price),

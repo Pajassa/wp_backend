@@ -181,7 +181,11 @@ function toBlog(r: any, full = true) {
     featured_image: r.image_url ?? null, category: (s.categories || "").split(",")[0].trim() || null, author: "PAJASA",
     reading_time: s.reading_time ? `${s.reading_time} min read` : null,
     tags: s.tags ? String(s.tags).split(",").map((t: string) => t.trim()).filter(Boolean) : [],
-    is_featured: false, seo: { title: s.title, description: s.description, source_url: cleanUrl(s.source_url), canonical: cleanUrl(s.canonical) },
+    is_featured: false,
+    seo: {
+      title: s.title, description: s.description, source_url: cleanUrl(s.source_url), canonical: cleanUrl(s.canonical),
+      open_graph_title: s.open_graph_title, open_graph_description: s.open_graph_description, open_graph_image: s.open_graph_image,
+    },
     created_at: r.created_at, updated_at: r.updated_at,
   };
 }
